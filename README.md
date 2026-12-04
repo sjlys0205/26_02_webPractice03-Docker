@@ -39,6 +39,18 @@ docker ps --filter name=wsd13ko-
 
 브라우저에서 <http://127.0.0.1:18381> 에 접속합니다.
 
+### v2 빌드·실행
+
+`index.html` 수정 후 새 이미지를 빌드하고, v1과 다른 포트로 실행해 비교합니다.
+
+```bash
+docker build -t wsd13ko:v2 .
+docker run -d --name wsd13ko-v2 -p 127.0.0.1:18383:80 wsd13ko:v2
+```
+
+<http://127.0.0.1:18381> (v1)과 <http://127.0.0.1:18383> (v2)을 비교합니다.
+기존 v1 컨테이너는 v2 이미지를 빌드해도 자동으로 바뀌지 않습니다.
+
 ### 사용 포트
 
 | 컨테이너 | 이미지 | 호스트 포트 → 컨테이너 포트 |
@@ -60,4 +72,6 @@ docker image rm wsd13ko:v1 wsd13ko:v2
 | 버전 | 변경 내용 | 이미지 태그 |
 |---|---|---|
 | v1 | 시작 코드. 제목 `Release v1 is online.` | `wsd13ko:v1` |
-| v2 | (실습 6에서 작성 예정) | `wsd13ko:v2` |
+| v2 | `index.html`의 제목을 `Release v2 is online.`으로 변경 (22번 줄) | `wsd13ko:v2` |
+
+각 버전의 변경 내용은 커밋 이력(`v1: ...`, `v2: ...`)에서도 확인할 수 있습니다.
